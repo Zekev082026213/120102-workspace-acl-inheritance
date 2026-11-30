@@ -1,0 +1,68 @@
+{
+  "dir-handoff": {
+    "id": "dir-handoff",
+    "kind": "dir",
+    "name": "handoff",
+    "parent": "root-west"
+  },
+  "dir-manual": {
+    "id": "dir-manual",
+    "kind": "dir",
+    "name": "manual",
+    "parent": "root-east"
+  },
+  "dir-ops": {
+    "id": "dir-ops",
+    "kind": "dir",
+    "name": "ops",
+    "parent": "root-west"
+  },
+  "dir-restricted": {
+    "id": "dir-restricted",
+    "kind": "dir",
+    "name": "restricted",
+    "parent": "dir-handoff"
+  },
+  "file-handbook": {
+    "id": "file-handbook",
+    "kind": "file",
+    "material_id": "mat-handbook",
+    "name": "handbook.txt",
+    "parent": "dir-manual"
+  },
+  "file-public": {
+    "id": "file-public",
+    "kind": "file",
+    "material_id": "mat-public",
+    "name": "bulletin.txt",
+    "parent": "dir-ops"
+  },
+  "file-safety": {
+    "id": "file-safety",
+    "kind": "file",
+    "material_id": "mat-safety",
+    "name": "safety-evidence.txt",
+    "parent": "dir-restricted"
+  },
+  "file-schedule": {
+    "id": "file-schedule",
+    "kind": "file",
+    "material_id": "mat-schedule",
+    "name": "schedule.txt",
+    "parent": "dir-handoff"
+  },
+  "root-east": {
+    "id": "root-east",
+    "kind": "dir",
+    "name": "root-east",
+    "parent": null,
+    "site": "east-site"
+  },
+  "root-west": {
+    "id": "root-west",
+    "kind": "dir",
+    "name": "root-west",
+    "parent": null,
+    "site": "west-site"
+  }
+}

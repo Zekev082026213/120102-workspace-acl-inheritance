@@ -1,0 +1,34 @@
+{
+  "mat-handbook": {
+    "id": "mat-handbook",
+    "scope": [
+      "west"
+    ],
+    "ticket": null
+  },
+  "mat-public": {
+    "id": "mat-public",
+    "scope": [
+      "east",
+      "west",
+      "audit"
+    ],
+    "ticket": null
+  },
+  "mat-safety": {
+    "id": "mat-safety",
+    "scope": [
+      "audit"
+    ],
+    "ticket": "ticket-778"
+  },
+  "mat-schedule": {
+    "id": "mat-schedule",
+    "scope": [
+      "east",
+      "west",
+      "audit"
+    ],
+    "ticket": null
+  }
+}

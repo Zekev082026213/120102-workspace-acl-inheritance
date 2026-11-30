@@ -1,0 +1,35 @@
+{
+  "entry-audit-restricted": {
+    "groups": [
+      "audit"
+    ],
+    "id": "entry-audit-restricted",
+    "name": "AuditRestricted",
+    "target": "dir-restricted"
+  },
+  "entry-hw-demo2": {
+    "groups": [
+      "west"
+    ],
+    "id": "entry-hw-demo2",
+    "name": "WestHandoffDemo2",
+    "target": "dir-handoff"
+  },
+  "entry-manual-alias": {
+    "groups": [
+      "west"
+    ],
+    "id": "entry-manual-alias",
+    "name": "Handbook",
+    "target": "dir-manual"
+  },
+  "entry-ops-west-demo2": {
+    "groups": [
+      "west",
+      "audit"
+    ],
+    "id": "entry-ops-west-demo2",
+    "name": "WestOpsDemo2",
+    "target": "dir-ops"
+  }
+}

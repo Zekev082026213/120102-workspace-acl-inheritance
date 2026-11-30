@@ -1,0 +1,32 @@
+{
+  "admin": {
+    "admin": true,
+    "groups": [
+      "east"
+    ]
+  },
+  "ops1": {
+    "admin": false,
+    "groups": [
+      "east"
+    ]
+  },
+  "ops2": {
+    "admin": false,
+    "groups": [
+      "west"
+    ]
+  },
+  "r1": {
+    "admin": false,
+    "groups": [
+      "audit"
+    ]
+  },
+  "r2": {
+    "admin": false,
+    "groups": [
+      "audit"
+    ]
+  }
+}

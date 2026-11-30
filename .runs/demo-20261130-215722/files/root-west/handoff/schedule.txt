@@ -1,0 +1,2 @@
+EAST-WEST 联合排班表（合成）
+班次 A：ops1；班次 B：ops2

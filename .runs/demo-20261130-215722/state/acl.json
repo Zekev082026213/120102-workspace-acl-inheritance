@@ -1,0 +1,56 @@
+{
+  "dir-handoff": {
+    "exceptions": [
+      {
+        "allow": true,
+        "group": null,
+        "principal": "r1",
+        "until_ms": 1700001800000
+      }
+    ],
+    "groups": [
+      "west",
+      "audit"
+    ],
+    "inherit": true
+  },
+  "dir-manual": {
+    "exceptions": [],
+    "groups": [],
+    "inherit": true
+  },
+  "dir-ops": {
+    "exceptions": [
+      {
+        "allow": true,
+        "group": null,
+        "principal": "r2",
+        "until_ms": 1700001800000
+      }
+    ],
+    "groups": [],
+    "inherit": true
+  },
+  "dir-restricted": {
+    "exceptions": [],
+    "groups": [
+      "audit"
+    ],
+    "inherit": false
+  },
+  "root-east": {
+    "exceptions": [],
+    "groups": [
+      "east",
+      "audit"
+    ],
+    "inherit": true
+  },
+  "root-west": {
+    "exceptions": [],
+    "groups": [
+      "west"
+    ],
+    "inherit": true
+  }
+}

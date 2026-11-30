@@ -1,0 +1,204 @@
+== 第1幕：入口许可与资料范围的共同约束 ==
+[OK ] east 运营读排班（双约束通过） -> 200
+[OK ] west 运营走 East 入口被拒（入口约束） -> 403 entry_denied_group
+[OK ] east 运营读 West 手册被拒（入口约束） -> 403 entry_denied_group
+[OK ] east 运营撞 restricted 阻断继承 -> 403 entry_denied_group
+[OK ] audit 经开放工单读受限核对资料 -> 200
+
+== 第2幕：兼容入口 Current/Handbook 的独立许可 ==
+[OK ] west 走 Current 入口被入口许可拒绝 -> 403 entry_denied_group
+[OK ] audit 经 Current 读到同一资料 -> 200
+[OK ] audit 经真实路径读同一资料 -> 200
+    两条入口的 material_id 一致：mat-schedule
+
+== 第3幕：到期例外（虚拟时钟快进） ==
+[OK ] r2 暂时离开 audit 团队 -> 200
+[OK ] 给 r2 公告目录的 30 分钟个人例外 -> 200
+[OK ] 例外有效期内 r2 可读公告 -> 200
+[OK ] 虚拟时钟快进 31 分钟 -> 200
+[OK ] 例外到期后 r2 被拒（原因 entry_exception_expired） -> 403 entry_exception_expired
+
+== 第4幕：移动预览、唯一入口预警、过期预览拒绝发布 ==
+[OK ] 预览：ops 目录并入 West 站（该预览稍后将过期） -> 200
+    预览修订号 3，唯一入口丧失预警：[('admin', 'mat-public'), ('ops1', 'mat-public'), ('r1', 'mat-public'), ('r2', 'mat-public')]
+[OK ] 预览后调整组员（模拟并发变更） -> 200
+[OK ] 过期预览被拒（stale_preview） -> 409 stale_preview
+[OK ] 按新修订重新预览 -> 200
+[OK ] 原子移动生效 -> 200
+[OK ] 移动后旧 East 物理路径已消失（404） -> 404 path_not_found
+[OK ] east 运营在新路径上被入口许可拒绝（403） -> 403 entry_denied_group
+[OK ] west 经新兼容入口读公告 -> 200
+    公告移动后 SHA-256 与建库内容一致
+
+== 第5幕：资料范围不随移动改变 + 独立合法路径保护 ==
+[OK ] 预览：handoff 并入 West 站，保留 Current 兼容入口 -> 200
+[OK ] handoff 原子移动生效 -> 200
+[OK ] west 即使入口放行，仍被资料范围 material_scope_denied 拦截 -> 403 material_scope_denied
+[OK ] audit 经新入口读受限资料，内容哈希不变 -> 200
+[OK ] 撤销旧兼容入口 Current -> 200
+[OK ] 旧兼容入口已消失 -> 404 path_not_found
+[OK ] 独立合法路径仍可读取，未被误伤 -> 200
+
+== 第6幕：长读会话的明确允许范围与服务端拦截 ==
+[OK ] r1 打开钉住长读会话 -> 200
+[OK ] 交付前 12 字节 -> 200
+[OK ] 新建仅 west 可通行的兼容入口 -> 200
+[OK ] 撤销含 audit 许可的旧兼容入口（同一时刻完成替换） -> 200
+[OK ] r1 的旧入口路径已消失 -> 404 path_not_found
+[OK ] r1 在新入口上被入口许可拒绝（403） -> 403 entry_denied_group
+[OK ] 钉住会话未交付部分继续交付（明确允许范围受保护） -> 200
+[OK ] 查询会话实际结束位置 -> 200
+[OK ] 为 audit 建独立受限入口（经独立许可的其它路径仍可用） -> 200
+[OK ] r1 打开普通（未钉住）长读 -> 200
+[OK ] 普通会话先交付 16 字节 -> 200
+[OK ] 关闭工单 778（资料级撤销） -> 200
+[OK ] 未交付部分被服务端拦截，会话收口于已交付偏移 -> 403 session_blocked
+[OK ] 旧会话实际结束位置与原因入审计 -> 200
+
+== 第7幕：并发读者与原子移动的一致性 ==
+[OK ] 并发期间规划另一处互依移动 -> 200
+[OK ] 并发期间原子提交移动 -> 200
+    并发读者 40 轮读取，异常数：0（无矛盾版本）
+
+== 第8幕：审计日志按资料与站点追查 ==
+[OK ] 按受限资料追查全部授予/拒绝/会话事件 -> 200
+    mat-safety 事件类型：['access_denied', 'access_granted', 'session_blocked', 'session_closed', 'session_open', 'session_read']
+[OK ] 按 West 站追查事件 -> 200
+[OK ] 汇总所有拒绝原因 -> 200
+    演练中出现的拒绝原因码：['entry_denied_group', 'entry_exception_expired', 'material_scope_denied']
+    运行目录权限：0o700（普通用户无法绕过服务直接访问）
+
+== 结构化结果 ==
+{
+  "blocked_end_offset": 16,
+  "concurrent_read_errors": [],
+  "deny_reasons": [
+    "entry_denied_group",
+    "entry_exception_expired",
+    "material_scope_denied"
+  ],
+  "plain_session_end": {
+    "offset": 16,
+    "reason": "blocked:ticket_closed"
+  },
+  "preview_sole_losers": [
+    [
+      "admin",
+      "mat-public"
+    ],
+    [
+      "ops1",
+      "mat-public"
+    ],
+    [
+      "r1",
+      "mat-public"
+    ],
+    [
+      "r2",
+      "mat-public"
+    ]
+  ],
+  "run_dir_mode": "0o700",
+  "safety_event_types": [
+    "access_denied",
+    "access_granted",
+    "session_blocked",
+    "session_closed",
+    "session_open",
+    "session_read"
+  ],
+  "safety_sha256": "e51335bd2e31fa30693ba779d8e14d14023233d96fb22bb9f88bc648c6e3ed81",
+  "schedule_sha256": "7928a7b384deec9b2bffd414cd1bdf28cedde190e4c0425adff32c3285570aa0",
+  "tree": [
+    {
+      "fs_path": "/workspace/.runs/demo-20261130-215722/files/root-east",
+      "id": "root-east",
+      "kind": "dir",
+      "name": "root-east",
+      "parent": null,
+      "site": "east-site"
+    },
+    {
+      "fs_path": "/workspace/.runs/demo-20261130-215722/files/root-east/manual",
+      "id": "dir-manual",
+      "kind": "dir",
+      "name": "manual",
+      "parent": "root-east",
+      "site": "east-site"
+    },
+    {
+      "fs_path": "/workspace/.runs/demo-20261130-215722/files/root-east/manual/handbook.txt",
+      "id": "file-handbook",
+      "kind": "file",
+      "material_id": "mat-handbook",
+      "name": "handbook.txt",
+      "parent": "dir-manual",
+      "site": "east-site",
+      "size": 60
+    },
+    {
+      "fs_path": "/workspace/.runs/demo-20261130-215722/files/root-west",
+      "id": "root-west",
+      "kind": "dir",
+      "name": "root-west",
+      "parent": null,
+      "site": "west-site"
+    },
+    {
+      "fs_path": "/workspace/.runs/demo-20261130-215722/files/root-west/handoff",
+      "id": "dir-handoff",
+      "kind": "dir",
+      "name": "handoff",
+      "parent": "root-west",
+      "site": "west-site"
+    },
+    {
+      "fs_path": "/workspace/.runs/demo-20261130-215722/files/root-west/handoff/restricted",
+      "id": "dir-restricted",
+      "kind": "dir",
+      "name": "restricted",
+      "parent": "dir-handoff",
+      "site": "west-site"
+    },
+    {
+      "fs_path": "/workspace/.runs/demo-20261130-215722/files/root-west/handoff/restricted/safety-evidence.txt",
+      "id": "file-safety",
+      "kind": "file",
+      "material_id": "mat-safety",
+      "name": "safety-evidence.txt",
+      "parent": "dir-restricted",
+      "site": "west-site",
+      "size": 523
+    },
+    {
+      "fs_path": "/workspace/.runs/demo-20261130-215722/files/root-west/handoff/schedule.txt",
+      "id": "file-schedule",
+      "kind": "file",
+      "material_id": "mat-schedule",
+      "name": "schedule.txt",
+      "parent": "dir-handoff",
+      "site": "west-site",
+      "size": 72
+    },
+    {
+      "fs_path": "/workspace/.runs/demo-20261130-215722/files/root-west/ops",
+      "id": "dir-ops",
+      "kind": "dir",
+      "name": "ops",
+      "parent": "root-west",
+      "site": "west-site"
+    },
+    {
+      "fs_path": "/workspace/.runs/demo-20261130-215722/files/root-west/ops/bulletin.txt",
+      "id": "file-public",
+      "kind": "file",
+      "material_id": "mat-public",
+      "name": "bulletin.txt",
+      "parent": "dir-ops",
+      "site": "west-site",
+      "size": 56
+    }
+  ],
+  "west_site_event_count": 51
+}

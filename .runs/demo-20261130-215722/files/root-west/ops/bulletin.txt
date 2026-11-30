@@ -1,0 +1,1 @@
+跨站公告（合成），east/west/audit 均可读。

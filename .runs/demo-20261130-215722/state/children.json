@@ -1,0 +1,22 @@
+{
+  "dir-handoff": [
+    "dir-restricted",
+    "file-schedule"
+  ],
+  "dir-manual": [
+    "file-handbook"
+  ],
+  "dir-ops": [
+    "file-public"
+  ],
+  "dir-restricted": [
+    "file-safety"
+  ],
+  "root-east": [
+    "dir-manual"
+  ],
+  "root-west": [
+    "dir-ops",
+    "dir-handoff"
+  ]
+}
