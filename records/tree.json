@@ -1,0 +1,43 @@
+[
+  {
+    "id": "root-a",
+    "group": "east",
+    "name": "East"
+  },
+  {
+    "id": "root-b",
+    "group": "west",
+    "name": "West"
+  },
+  {
+    "id": "handoff",
+    "parent": "root-a",
+    "name": "Shift",
+    "files": [
+      "schedule",
+      "safety-note"
+    ]
+  },
+  {
+    "id": "pointer",
+    "parent": "root-a",
+    "alias_for": "handoff",
+    "name": "Current"
+  },
+  {
+    "id": "safety-note",
+    "content": "synthetic case note split for read",
+    "read_scope": [
+      "audit"
+    ]
+  },
+  {
+    "id": "schedule",
+    "content": "synthetic shift schedule",
+    "read_scope": [
+      "east",
+      "west",
+      "audit"
+    ]
+  }
+]

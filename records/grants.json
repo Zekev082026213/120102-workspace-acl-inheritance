@@ -1,0 +1,31 @@
+[
+  {
+    "id": "east-entry",
+    "target": "root-a",
+    "allow": [
+      "east",
+      "audit"
+    ]
+  },
+  {
+    "id": "west-entry",
+    "target": "root-b",
+    "allow": [
+      "west"
+    ]
+  },
+  {
+    "id": "review",
+    "target": "handoff",
+    "principal": "r1",
+    "until": 22
+  },
+  {
+    "id": "membership-change",
+    "team": "audit",
+    "remove": [
+      "r1"
+    ],
+    "at": 19
+  }
+]

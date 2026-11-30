@@ -1,0 +1,24 @@
+[
+  {
+    "id": "move",
+    "source": "handoff",
+    "new_parent": "root-b",
+    "keep": [
+      "pointer"
+    ],
+    "at": 20
+  },
+  {
+    "id": "parallel-edit",
+    "source": "handoff",
+    "from_revision": 1,
+    "action": "change child set"
+  },
+  {
+    "id": "open-read",
+    "file": "safety-note",
+    "reader": "r1",
+    "through": "pointer",
+    "bytes_read": 8
+  }
+]
